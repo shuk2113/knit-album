@@ -17,7 +17,7 @@
 [hidden]{display:none!important}
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
-button,input{font:inherit;color:inherit}
+button,input,textarea{font:inherit;color:inherit}
 button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:2px solid var(--main);outline-offset:2px}
 main{max-width:560px;margin:0 auto;padding:0 16px 40px}
@@ -28,6 +28,11 @@ h1,h2{font-size:22px;line-height:1.3;font-weight:600;margin:0}
 .btn.soft{background:var(--peach);color:var(--ink)}
 .btn[aria-busy=true]{opacity:.65}
 .ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* 한 줄 칸도 textarea로 만든다: 안드로이드 크롬이 자판 위에 비밀번호·카드·주소 줄을 띄우지 않는 칸이라서 */
+.one.one.one{display:block;height:50px;padding-top:12px;padding-bottom:12px;line-height:24px;white-space:pre;overflow-wrap:normal;resize:none;overflow:auto hidden;scrollbar-width:none}
+.one::-webkit-scrollbar{display:none}
+.one::placeholder{white-space:pre;overflow:hidden}
+.find .one.one.one{height:46px;padding-top:10px;padding-bottom:10px}
 .dt{font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -40,9 +45,8 @@ h1,h2{font-size:22px;line-height:1.3;font-weight:600;margin:0}
 .bar{display:flex;align-items:center;gap:4px}
 .bar h1{flex:1}
 .find{position:relative;margin-top:8px}
-.find input{width:100%;height:46px;border:1px solid var(--peach);border-radius:23px;background:var(--card);padding:0 46px;font-size:16px;appearance:none}
-.find input::-webkit-search-cancel-button{display:none}
-.find input::placeholder{color:#8A5A48}
+.find :is(input,.one){width:100%;height:46px;border:1px solid var(--peach);border-radius:23px;background:var(--card);padding:0 46px;font-size:16px;appearance:none}
+.find :is(input,.one)::placeholder{color:#8A5A48}
 .find>svg{position:absolute;left:15px;top:13px;width:20px;height:20px;color:var(--sub);pointer-events:none}
 .find button{position:absolute;right:1px;top:1px}
 .find button svg{width:18px;height:18px}
@@ -83,7 +87,7 @@ h1,h2{font-size:22px;line-height:1.3;font-weight:600;margin:0}
     </div>
     <div class="find" id="find">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>
-      <input type="search" id="q" placeholder="작품 이름 검색" aria-label="작품 이름 검색" autocomplete="off" enterkeyhint="search">
+      <textarea class="one" rows="1" id="q" placeholder="작품 이름 검색" aria-label="작품 이름 검색" autocomplete="off" enterkeyhint="search"></textarea>
       <button class="round" id="qx" aria-label="검색어 지우기" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
   </div>
@@ -118,11 +122,11 @@ h1,h2{font-size:22px;line-height:1.3;font-weight:600;margin:0}
 .pick p button{min-height:32px;padding:0 8px;font-weight:600;text-decoration:underline}
 .pick label{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;white-space:nowrap;border-radius:24px;background:var(--peach);font-weight:600;font-size:15px;cursor:pointer;padding:4px 14px}
 .pick label svg{width:20px;height:20px;flex:none}
-.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick :is(input,.one){position:absolute;opacity:0;width:1px;height:1px}
 .pick label:focus-within{outline:2px solid var(--main);outline-offset:2px}
 .f{display:block;margin-top:16px}
 .f>span{display:block;font-size:14px;color:var(--sub);margin:0 0 5px 4px}
-.f input{width:100%;height:50px;border:1px solid var(--peach);border-radius:14px;background:var(--card);padding:0 14px;font-size:16px;appearance:none;text-align:left}
+.f :is(input,.one){width:100%;height:50px;border:1px solid var(--peach);border-radius:14px;background:var(--card);padding:0 14px;font-size:16px;appearance:none;text-align:left}
 .f input::-webkit-date-and-time-value{text-align:left}
 .tips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .tips button{min-height:44px;border-radius:22px;background:var(--card);border:1px solid var(--peach);padding:4px 14px;font-size:15px;max-width:100%;text-align:left}
@@ -132,19 +136,19 @@ h1,h2{font-size:22px;line-height:1.3;font-weight:600;margin:0}
 .f textarea{display:block;width:100%;border:1px solid var(--peach);border-radius:14px;background:var(--card);padding:11px 14px;font:inherit;color:inherit;resize:vertical}
 .two2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}
 .u{position:relative;display:block!important;margin:0!important}
-.u input{padding-right:42px}.u i{position:absolute;right:13px;top:13px;font-style:normal;font-size:15px;color:var(--sub)}
+.u :is(input,.one){padding-right:42px}.u i{position:absolute;right:13px;top:13px;font-style:normal;font-size:15px;color:var(--sub)}
 .m{margin-top:10px}
 .m>div:first-child{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--sub);padding-left:4px}
 .m>div:first-child button{min-height:40px;padding:0 6px;font-weight:600;color:var(--main)}
 .ln{display:flex;align-items:center}
 .ln+.ln{margin-top:8px}
 .fs{flex:1;display:grid;gap:8px}
-.fs input{width:100%;height:50px;border:1px solid var(--peach);border-radius:14px;background:var(--card);padding:0 12px;font-size:16px}
+.fs :is(input,.one){width:100%;height:50px;border:1px solid var(--peach);border-radius:14px;background:var(--card);padding:0 12px;font-size:16px}
 .fs textarea{display:block;width:100%;border:1px solid var(--peach);border-radius:14px;background:var(--card);padding:11px 12px;font:inherit;color:inherit;resize:vertical}
 .fs ::placeholder,.f ::placeholder{color:#94705F}
-.fs .u input{padding-right:40px}
-.fs.tight{gap:6px}.fs.tight input{padding-left:10px}.fs.tight .u input{padding-right:32px}.fs.tight .u i{right:8px;top:14px;font-size:14px}
-.fs .u.sw input{padding-right:58px}
+.fs .u :is(input,.one){padding-right:40px}
+.fs.tight{gap:6px}.fs.tight :is(input,.one){padding-left:10px}.fs.tight .u :is(input,.one){padding-right:32px}.fs.tight .u i{right:8px;top:14px;font-size:14px}
+.fs .u.sw :is(input,.one){padding-right:58px}
 .ub{position:absolute;right:4px;top:4px;height:42px;min-width:50px;padding:0 8px;border-radius:11px;background:var(--peach);font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:3px}
 .ub svg{width:12px;height:12px;flex:none}
 .ln>button{width:36px;height:44px;display:grid;place-items:center;flex:none;margin-right:-8px}
@@ -170,7 +174,7 @@ h1,h2{font-size:22px;line-height:1.3;font-weight:600;margin:0}
       </div>
     </div>
     <p class="err" id="pErr" aria-live="polite"></p>
-    <label class="f"><span>작품 이름</span><input id="nameI" maxlength="40" autocomplete="off" enterkeyhint="done" aria-describedby="nErr hint"></label>
+    <label class="f"><span>작품 이름</span><textarea class="one" rows="1" id="nameI" maxlength="40" autocomplete="off" enterkeyhint="done" aria-describedby="nErr hint"></textarea></label>
     <p class="err" id="nErr" aria-live="polite"></p>
     <div class="tips" id="tips"></div>
     <p class="hint" id="hint" aria-live="polite"></p>
@@ -224,13 +228,13 @@ h1,h2{font-size:22px;line-height:1.3;font-weight:600;margin:0}
 <section id="yedit" hidden>
   <div class="head"><button class="round back" aria-label="뒤로"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><h2 id="yT">어떤 실인가요?</h2></div>
   <form id="yform" novalidate>
-    <label class="f" style="margin-top:0"><span>실 이름</span><input id="y-name" maxlength="80" autocomplete="off" placeholder="예: 솜사탕 코튼" aria-describedby="ynErr"></label>
+    <label class="f" style="margin-top:0"><span>실 이름</span><textarea class="one" rows="1" id="y-name" maxlength="80" autocomplete="off" placeholder="예: 솜사탕 코튼" aria-describedby="ynErr" enterkeyhint="done"></textarea></label>
     <p class="err" id="ynErr" aria-live="polite"></p>
     <div class="two2">
-      <label class="f"><span>기본 그람수</span><input id="y-g" maxlength="20" autocomplete="off" placeholder="예: 50g"></label>
-      <label class="f"><span>가격</span><input id="y-price" maxlength="20" autocomplete="off" placeholder="예: 3500원"></label>
+      <label class="f"><span>기본 그람수</span><textarea class="one" rows="1" id="y-g" maxlength="20" autocomplete="off" placeholder="예: 50g" enterkeyhint="done"></textarea></label>
+      <label class="f"><span>가격</span><textarea class="one" rows="1" id="y-price" maxlength="20" autocomplete="off" placeholder="예: 3500원" enterkeyhint="done"></textarea></label>
     </div>
-    <label class="f"><span>추천 바늘</span><input id="y-needle" maxlength="40" autocomplete="off" placeholder="예: 코바늘 5호"></label>
+    <label class="f"><span>추천 바늘</span><textarea class="one" rows="1" id="y-needle" maxlength="40" autocomplete="off" placeholder="예: 코바늘 5호" enterkeyhint="done"></textarea></label>
     <label class="f"><span>메모</span><textarea id="y-memo" rows="3" maxlength="500" placeholder="예: 가지고 있는 색, 산 곳"></textarea></label>
     <div class="m" id="m-ycustom"></div>
     <div class="chips" id="ychips" style="margin-top:16px"><button type="button" id="yPlus">+ 원하는 이름으로 추가</button></div>
@@ -255,7 +259,7 @@ dialog p{margin:0 0 14px;font-size:15px;color:var(--sub)}
 dialog .btn+.btn{margin-top:8px}
 dialog .btn.quiet{background:none;color:var(--sub)}
 dialog .btn.bad{background:var(--err)}
-dialog input{width:100%;height:50px;border:1px solid var(--peach);border-radius:14px;padding:0 14px;font-size:16px;margin-bottom:12px}
+dialog :is(input,.one){width:100%;height:50px;border:1px solid var(--peach);border-radius:14px;padding:0 14px;font-size:16px;margin-bottom:12px}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:22px;padding:11px 20px;font-size:15px;width:max-content;max-width:calc(100vw - 40px);opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
 #toast.on{opacity:1}
 </style>
@@ -331,7 +335,7 @@ const addLine=(k,v,free)=>{
   const way=sp.alt&&(free||v?.t)?sp.alt:sp;ln.way=way;
   if(way.tight)fs.classList.add('tight');if(way.cols)fs.style.gridTemplateColumns=way.cols;
   for(const f of way.f){
-    const i=el(f.area?'textarea':'input'),w=el('span',f.u||f.us?'u':'');if(f.area)i.rows=3;else i.autocomplete='off';
+    const i=el('textarea',f.area?'':'one'),w=el('span',f.u||f.us?'u':'');i.rows=f.area?3:1;if(!f.area){i.autocomplete='off';i.enterKeyHint='done'}
     const val=(f.k?v?.[f.k]:v)||'',name=sp.t+(f.n?' '+f.n:'')+(n>1?' '+n:'');
     i.value=val;i.maxLength=f.cap;i.placeholder=f.ph||'';if(f.mode)i.inputMode=f.mode;i.setAttribute('aria-label',name);
     w.append(i);if(f.u)w.append(el('i','',f.u));
@@ -347,10 +351,10 @@ const addLine=(k,v,free)=>{
   ln.append(fs);
   if(n>1||sp.x||sp.drop){const b=el('button');b.type='button';b.setAttribute('aria-label',sp.t+' 빼기');b.innerHTML=X;b.onclick=()=>{ln.remove();if(!lns(k).length)box.hidden=true;if(k==='yarn')stash();chips()};ln.append(b)}
   const t=box.querySelector('.tips');t?t.before(ln):box.append(ln);
-  return ln.querySelector('input,textarea');
+  return ln.querySelector('textarea');
 };
 const setLines=(k,a)=>{lns(k).forEach(x=>x.remove());const sp=SPEC[k];if((sp.x||sp.drop)&&!a?.length)$('m-'+k).hidden=true;else(a?.length?a:['']).forEach(v=>addLine(k,v))};
-const getLines=k=>lns(k).map(l=>{const i=[...l.querySelectorAll('input,textarea')],f=l.way.f,val=x=>{const v=x.value.trim();return x.unit&&v&&NUM.test(v)?v+x.unit:x.value};return f[0].k?Object.fromEntries(f.map((x,n)=>[x.k,val(i[n])])):i[0].value});
+const getLines=k=>lns(k).map(l=>{const i=[...l.querySelectorAll('textarea')],f=l.way.f,val=x=>{const v=x.value.trim();return x.unit&&v&&NUM.test(v)?v+x.unit:x.value};return f[0].k?Object.fromEntries(f.map((x,n)=>[x.k,val(i[n])])):i[0].value});
 for(const k in SPEC){const h=el('div'),b=el('button','','+ 추가');h.append(el('span','',SPEC[k].t),b);b.type='button';b.setAttribute('aria-label',SPEC[k].t+' 칸 추가');b.onclick=()=>{addLine(k,'',true).focus();if(k==='yarn')stash()};$('m-'+k).append(h)}
 $('m-yarn').append(el('div','tips'));
 /* 전에 만들어 쓴 항목 이름은 단추로 다시 보여 준다 */
@@ -358,7 +362,7 @@ const oldNames=()=>{const m=new Set();for(const i of[...items].sort(newer))for(c
 const chips=()=>{
   const mk=(t,fn)=>{const b=el('button','','+ '+t);b.type='button';b.onclick=()=>{fn();chips()};return b};
   $('chips').replaceChildren(...EXTRA.filter(k=>$('m-'+k).hidden).map(k=>mk(SPEC[k].x,()=>addLine(k).focus())),
-    ...oldNames().map(t=>mk(t,()=>{addLine('custom',{t});lns('custom').at(-1).querySelectorAll('input')[1].focus()})),mk(SPEC.custom.x,()=>addLine('custom').focus()));
+    ...oldNames().map(t=>mk(t,()=>{addLine('custom',{t});lns('custom').at(-1).querySelectorAll('textarea')[1].focus()})),mk(SPEC.custom.x,()=>addLine('custom').focus()));
 };
 const putInfo=o=>{for(const k of INFO)setLines(k,o?.[k]);chips();stash()};
 const readInfo=()=>Object.fromEntries(INFO.map(k=>[k,getLines(k)]));
@@ -372,16 +376,16 @@ const byName=(a,b)=>a.name.localeCompare(b.name,'ko');
 /* 기록할 때: 저장해 둔 실을 골라 넣고, 추천 바늘을 흐린 글씨로 알려 준다 */
 let yLine=null;
 const stash=()=>{
-  const box=$('m-yarn').querySelector('.tips'),L=lns('yarn'),names=L.map(l=>l.querySelector('input'));
+  const box=$('m-yarn').querySelector('.tips'),L=lns('yarn'),names=L.map(l=>l.querySelector('textarea'));
   let t=yLine&&names.includes(yLine)?yLine:names.find(i=>!i.value.trim());
   const q=t?key(t.value):'',on=new Set(names.map(i=>key(i.value)));
   const c=t?[...yarns].sort(byName).filter(y=>!on.has(key(y.name))&&(!q||hit(y.name,q))).slice(0,6):[];
   box.replaceChildren(...c.map(y=>{const b=el('button','',y.name);b.type='button';b.onclick=()=>{t.value=y.name;yLine=null;stash()};return b}));
-  const y=yarns.filter(y=>y.needle&&key(y.name).length>1&&names.some(i=>key(i.value).includes(key(y.name))))[0],n=lns('needle')[0]?.querySelector('input');
+  const y=yarns.filter(y=>y.needle&&key(y.name).length>1&&names.some(i=>key(i.value).includes(key(y.name))))[0],n=lns('needle')[0]?.querySelector('textarea');
   if(n)n.placeholder=y?'추천: '+y.needle:SPEC.needle.f[0].ph;
 };
-$('m-yarn').addEventListener('input',e=>{if(e.target===e.target.closest('.fs').querySelector('input')){yLine=e.target;stash()}});
-$('m-yarn').addEventListener('focusin',e=>{const f=e.target.closest('.fs');if(f){yLine=f.querySelector('input');stash()}});
+$('m-yarn').addEventListener('input',e=>{if(e.target===e.target.closest('.fs').querySelector('textarea')){yLine=e.target;stash()}});
+$('m-yarn').addEventListener('focusin',e=>{const f=e.target.closest('.fs');if(f){yLine=f.querySelector('textarea');stash()}});
 
 /* ---------- 상태 ---------- */
 let items=[];                 // {id,name,date,at,thumb, mem?:큰 사진(저장 불가일 때)}
@@ -433,6 +437,12 @@ addEventListener('popstate',e=>{
 });
 document.querySelectorAll('.back').forEach(b=>b.onclick=back);
 
+/* 한 줄 칸: 줄바꿈 대신 자판을 닫고, 붙여 넣은 줄바꿈은 띄어쓰기로 바꾼다 */
+const isOne=e=>e.target.classList?.contains('one');
+document.addEventListener('keydown',e=>{if(isOne(e)&&e.key==='Enter'&&!e.isComposing){e.preventDefault();e.target.blur()}},true);
+document.addEventListener('beforeinput',e=>{if(isOne(e)&&/^insert(LineBreak|Paragraph)$/.test(e.inputType)){e.preventDefault();e.target.blur()}},true);
+document.addEventListener('input',e=>{const t=e.target;if(isOne(e)&&/[\r\n]/.test(t.value)){const end=/\n$/.test(t.value);t.value=t.value.replace(/\s*[\r\n]+\s*/g,' ').trimEnd();if(end)t.blur()}},true);
+
 /* ---------- 목록 ---------- */
 const row=(i,mid,end)=>{const b=el('button','row'),im=el('img');b.type='button';im.src=i.thumb||NOPIC;im.alt='';im.loading='lazy';b.append(im,el('span','nm',mid),...end);return b};
 const chev=()=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','ic chev');s.setAttribute('aria-hidden','true');const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d','M6 9l6 6 6-6');s.append(p);return s};
@@ -477,7 +487,6 @@ const render=()=>{
   }));
 };
 $('q').oninput=render;
-$('q').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 $('qx').onclick=()=>{$('q').value='';render();$('q').focus()};
 
 /* ---------- 큰 사진 ---------- */
@@ -500,7 +509,7 @@ $('vZ').onclick=async()=>{
 $('zoom').onclick=()=>{const shut=()=>{$('zoom').hidden=true};try{history.state?.v==='zoom'?history.back():shut()}catch{shut()}setTimeout(shut,300)};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('zoom').hidden)$('zoom').click()});
 $('vL').onclick=()=>{
-  const i=cur,d=nth(i),t=el('input');t.maxLength=20;t.value=i.label||'';t.placeholder=d;t.setAttribute('aria-label','구분 이름');
+  const i=cur,d=nth(i),t=el('textarea','one');t.rows=1;t.enterKeyHint='done';t.maxLength=20;t.value=i.label||'';t.placeholder=d;t.setAttribute('aria-label','구분 이름');
   const keep=async()=>{const l=t.value.normalize('NFC').trim().replace(/\s+/g,' '),rec={...i};l&&l!==d?rec.label=l:delete rec.label;
     try{if(db)await tx('readwrite',a=>a.put(rec));items=items.map(x=>x===i?rec:x);cur=rec;show(rec);toast(rec.label?'이름을 바꿨어요.':'“'+d+'”로 되돌렸어요.')}catch{toast('바꾸지 못했어요. 다시 해 주세요.')}};
   ask('구분 이름 바꾸기','비워 두면 “'+d+'”로 보여요.',[['저장','',keep],['그만두기','quiet']]);$('dB').prepend(t);t.focus();
@@ -583,7 +592,7 @@ $('form').onsubmit=async e=>{
   e.preventDefault();if(busy)return;
   let name=$('nameI').value.normalize('NFC').trim().replace(/\s+/g,' ');const date=$('dateI').value||today();
   if(!name){$('nErr').textContent='작품 이름을 적어 주세요.';$('nameI').focus();return}
-  const wrong=lns('tube').map(l=>l.querySelectorAll('input')[1]).find(i=>i.value.trim()&&!tube(i.value));
+  const wrong=lns('tube').map(l=>l.querySelectorAll('textarea')[1]).find(i=>i.value.trim()&&!tube(i.value));
   if(wrong){$('yErr').textContent='유튜브 주소가 아니에요. 유튜브의 공유에서 링크를 복사해 주세요.';wrong.focus();return}
   const twin=others().sort(newer).find(x=>key(x.name)===key(name));if(twin)name=twin.name;
   busy=true;$('save').setAttribute('aria-busy','true');
