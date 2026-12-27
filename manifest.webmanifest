@@ -1,0 +1,17 @@
+{
+  "id": "/knit-album/",
+  "name": "나의 뜨개 앨범",
+  "short_name": "뜨개 앨범",
+  "description": "완성한 뜨개 작품과 실을 기록하는 앨범",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAEEDA",
+  "theme_color": "#FAEEDA",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

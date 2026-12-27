@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>나의 뜨개 앨범</title>
+<meta name="description" content="완성한 뜨개 작품과 실을 기록하는 앨범">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="뜨개 앨범">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAEEDA">
+<style>
+:root{color-scheme:light;--bg:#FAEEDA;--ink:#4A1B0C;--sub:#712B13;--main:#993C1D;--peach:#F5C4B3;--pale:#FAECE7;--card:#fff;--err:#A32D2D}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--main);outline-offset:2px}
+main{max-width:560px;margin:0 auto;padding:0 16px 40px}
+h1,h2{font-size:22px;line-height:1.3;font-weight:600;margin:0}
+.round{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+.round svg{width:24px;height:24px}
+.btn{display:block;width:100%;min-height:50px;border-radius:25px;background:var(--main);color:#fff;font-weight:600;padding:10px 20px}
+.btn.soft{background:var(--peach);color:var(--ink)}
+.btn[aria-busy=true]{opacity:.65}
+.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dt{font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.top{position:sticky;top:0;background:var(--bg);z-index:2;padding:12px 0 10px}
+.bar{display:flex;align-items:center;gap:4px}
+.bar h1{flex:1}
+.find{position:relative;margin-top:8px}
+.find input{width:100%;height:46px;border:1px solid var(--peach);border-radius:23px;background:var(--card);padding:0 46px;font-size:16px;appearance:none}
+.find input::-webkit-search-cancel-button{display:none}
+.find input::placeholder{color:#8A5A48}
+.find>svg{position:absolute;left:15px;top:13px;width:20px;height:20px;color:var(--sub);pointer-events:none}
+.find button{position:absolute;right:1px;top:1px}
+.find button svg{width:18px;height:18px}
+.note{display:flex;align-items:center;gap:8px;background:var(--peach);border-radius:14px;padding:4px 6px 4px 14px;margin-bottom:10px;font-size:14px}
+.note span{flex:1}
+.note button{min-height:44px;padding:0 10px;font-weight:600;color:var(--sub);flex:none}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--peach);border-radius:22px;padding:3px;margin-bottom:10px}
+.tabs button{min-height:40px;border-radius:19px;font-weight:600;font-size:15px;color:var(--sub)}
+.tabs [aria-pressed=true]{background:var(--card);color:var(--ink)}
+.two-l{flex:1;font-weight:600}.two-l small{display:block;font-weight:400;font-size:14px;color:var(--sub);line-height:1.4}
+.list{background:var(--card);border-radius:18px;padding:3px 12px;list-style:none;margin:0}
+.list>li+li{border-top:1px solid var(--pale)}
+.row{display:flex;align-items:center;gap:12px;width:100%;padding:9px 0;text-align:left}
+.row img{width:48px;height:48px;border-radius:10px;object-fit:cover;background:var(--pale);flex:none}
+.nm{flex:1;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ct{font-size:14px;font-weight:600;background:var(--peach);border-radius:13px;padding:2px 10px;flex:none}
+.row .dt{flex:none}
+.chev{width:18px;height:18px;flex:none;color:var(--sub);transition:transform .2s}
+[aria-expanded=true] .chev{transform:rotate(180deg)}
+.sub{background:var(--pale);border-radius:14px;padding:3px 10px;margin:0 0 11px;list-style:none;animation:drop .22s ease-out}
+.sub li+li{border-top:1px solid var(--peach)}
+.sub .row{padding:4px 0;min-height:48px}
+.sub .row img{width:40px;height:40px;border-radius:8px}
+.sub .nm{font-weight:500;font-size:15px}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
+.empty{text-align:center;padding:34px 12px}
+.empty svg{width:150px;height:150px;display:block;margin:0 auto 14px}
+.empty p{margin:4px 0 20px;color:var(--sub)}
+.empty .btn+.btn{margin-top:10px}
+.none{text-align:center;padding:44px 12px;color:var(--sub)}
+</style>
+<section id="home">
+  <div class="top">
+    <div class="bar">
+      <h1>나의 뜨개 앨범</h1>
+      <button class="round" id="menuBtn" aria-label="메뉴"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
+      <button class="round" id="addBtn" aria-label="새 작품 추가" style="background:var(--main);color:#fff"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    </div>
+    <div class="find" id="find">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>
+      <input type="search" id="q" placeholder="작품 이름 검색" aria-label="작품 이름 검색" autocomplete="off" enterkeyhint="search">
+      <button class="round" id="qx" aria-label="검색어 지우기" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="note" id="warn" hidden><span>이 화면에서는 저장이 안 돼요. 크롬이나 사파리에서 열어 주세요.</span></div>
+  <div class="note" id="tip" hidden><span id="tipT"></span><button id="tipGo" hidden></button><button id="tipX">닫기</button></div>
+  <div class="note" id="backNote" hidden><span id="backTxt"></span><button id="backNow">백업</button><button id="backLater">나중에</button></div>
+  <div class="tabs" role="group" aria-label="보기"><button id="tabW" aria-pressed="true">작품</button><button id="tabY" aria-pressed="false">실 보관함</button></div>
+  <ul class="list" id="list" hidden></ul>
+  <div class="empty" id="yEmpty" hidden>
+    <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="44" cy="52" r="26" fill="#1D9E75"/><path d="M23 44Q48 38 63 69M20 56Q42 52 52 77M35 28Q60 34 69 57" fill="none" stroke="#9FE1CB" stroke-width="3.4" stroke-linecap="round"/><circle cx="78" cy="74" r="28" fill="#EF9F27"/><path d="M54 66Q82 58 99 92M51 78Q75 74 86 101M68 48Q96 54 105 79" fill="none" stroke="#FAEEDA" stroke-width="3.4" stroke-linecap="round"/></svg>
+    <h2>자주 쓰는 실을 정리해 두세요</h2>
+    <p>그람수, 가격, 추천 바늘을 적어 두면 작품을 기록할 때 골라 넣을 수 있어요.</p>
+    <button class="btn" id="yFirst">실 넣기</button>
+  </div>
+  <p class="none" id="none" hidden aria-live="polite"></p>
+  <div class="empty" id="empty" hidden>
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M18 104L100 16M102 104L20 16" stroke="#BA7517" stroke-width="6" stroke-linecap="round"/><circle cx="60" cy="66" r="38" fill="#D4537E"/><path d="M28 52Q64 44 88 90M23 68Q54 62 70 102M44 32Q84 40 97 72M60 28Q88 38 97 58" fill="none" stroke="#F4C0D1" stroke-width="4" stroke-linecap="round"/><circle cx="48" cy="68" r="3.6" fill="#4B1528"/><circle cx="72" cy="68" r="3.6" fill="#4B1528"/><path d="M54 77Q60 83 66 77" fill="none" stroke="#4B1528" stroke-width="3.4" stroke-linecap="round"/></svg>
+    <h2>첫 작품을 넣어 볼까요?</h2>
+    <p>완성한 뜨개 작품을 사진으로 모아요.</p>
+    <button class="btn" id="firstAdd">작품 넣기</button>
+  </div>
+</section>
+
+<style>
+.head{display:flex;align-items:center;gap:4px;padding:12px 0;margin-left:-10px}
+.head h2{flex:1}
+.pick{display:flex;align-items:center;gap:12px;background:var(--card);border:2px dashed #F0997B;border-radius:18px;padding:10px}
+.pick>img{width:84px;height:84px;object-fit:cover;border-radius:12px;background:var(--pale);flex:none}
+.pick>div{flex:1}
+.pick .two{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
+.pick p{margin:0 0 6px 4px;font-size:14px;color:var(--sub);display:flex;align-items:center;justify-content:space-between}
+.pick p button{min-height:32px;padding:0 8px;font-weight:600;text-decoration:underline}
+.pick label{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;white-space:nowrap;border-radius:24px;background:var(--peach);font-weight:600;font-size:15px;cursor:pointer;padding:4px 14px}
+.pick label svg{width:20px;height:20px;flex:none}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick label:focus-within{outline:2px solid var(--main);outline-offset:2px}
+.f{display:block;margin-top:16px}
+.f>span{display:block;font-size:14px;color:var(--sub);margin:0 0 5px 4px}
+.f input{width:100%;height:50px;border:1px solid var(--peach);border-radius:14px;background:var(--card);padding:0 14px;font-size:16px;appearance:none;text-align:left}
+.f input::-webkit-date-and-time-value{text-align:left}
+.tips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tips button{min-height:44px;border-radius:22px;background:var(--card);border:1px solid var(--peach);padding:4px 14px;font-size:15px;max-width:100%;text-align:left}
+.hint{font-size:14px;color:var(--sub);margin:6px 0 0 4px;min-height:21px}
+.err{font-size:14px;color:var(--err);margin:6px 0 0 4px}
+.err:empty{display:none}
+.f textarea{display:block;width:100%;border:1px solid var(--peach);border-radius:14px;background:var(--card);padding:11px 14px;font:inherit;color:inherit;resize:vertical}
+.two2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}
+.u{position:relative;display:block!important;margin:0!important}
+.u input{padding-right:42px}.u i{position:absolute;right:13px;top:13px;font-style:normal;font-size:15px;color:var(--sub)}
+.m{margin-top:10px}
+.m>div:first-child{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--sub);padding-left:4px}
+.m>div:first-child button{min-height:40px;padding:0 6px;font-weight:600;color:var(--main)}
+.ln{display:flex;align-items:center}
+.ln+.ln{margin-top:8px}
+.fs{flex:1;display:grid;gap:8px}
+.fs input{width:100%;height:50px;border:1px solid var(--peach);border-radius:14px;background:var(--card);padding:0 12px;font-size:16px}
+.fs textarea{display:block;width:100%;border:1px solid var(--peach);border-radius:14px;background:var(--card);padding:11px 12px;font:inherit;color:inherit;resize:vertical}
+.fs ::placeholder,.f ::placeholder{color:#94705F}
+.fs .u input{padding-right:40px}
+.fs.tight{gap:6px}.fs.tight input{padding-left:10px}.fs.tight .u input{padding-right:32px}.fs.tight .u i{right:8px;top:14px;font-size:14px}
+.fs .u.sw input{padding-right:58px}
+.ub{position:absolute;right:4px;top:4px;height:42px;min-width:50px;padding:0 8px;border-radius:11px;background:var(--peach);font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:3px}
+.ub svg{width:12px;height:12px;flex:none}
+.ln>button{width:36px;height:44px;display:grid;place-items:center;flex:none;margin-right:-8px}
+.ln>button svg{width:16px;height:16px}
+.m .tips{margin:8px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;border-radius:22px;border:1px dashed #D85A30;padding:4px 14px;font-size:15px;color:var(--sub);font-weight:600}
+.plus{font-size:14px;color:var(--sub);margin:20px 0 8px 4px}
+#save{margin-top:24px}
+#pull{margin:8px 0 0;font-size:15px;min-height:46px}
+</style>
+<section id="edit" hidden>
+  <div class="head"><button class="round back" aria-label="뒤로"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><h2 id="editT">무엇을 완성했나요?</h2></div>
+  <form id="form" novalidate>
+    <div class="pick">
+      <img id="pv" alt="고른 사진">
+      <div>
+        <p><span id="pvT">사진은 없어도 돼요</span><button type="button" id="pvX" hidden>빼기</button></p>
+        <div class="two">
+          <label><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>찍기<input type="file" id="cam" accept="image/*" capture="environment"></label>
+          <label><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 16l5-5 5 5 2-2 4 4"/></svg>사진첩<input type="file" id="gal" accept="image/*"></label>
+        </div>
+      </div>
+    </div>
+    <p class="err" id="pErr" aria-live="polite"></p>
+    <label class="f"><span>작품 이름</span><input id="nameI" maxlength="40" autocomplete="off" enterkeyhint="done" aria-describedby="nErr hint"></label>
+    <p class="err" id="nErr" aria-live="polite"></p>
+    <div class="tips" id="tips"></div>
+    <p class="hint" id="hint" aria-live="polite"></p>
+    <button type="button" class="btn soft" id="pull" hidden>지난번 정보 가져오기</button>
+    <label class="f" style="margin-top:12px"><span>완성한 날</span><input type="date" id="dateI"></label>
+    <div class="m" id="m-yarn"></div>
+    <div class="m" id="m-needle"></div>
+    <div class="two2"><div class="m" id="m-cast"></div><div class="m" id="m-rows"></div></div>
+    <div class="m" id="m-size"></div>
+    <div class="m" id="m-parts"></div>
+    <div class="m" id="m-tube"></div>
+    <p class="err" id="yErr" aria-live="polite"></p>
+    <div class="m" id="m-memo"></div>
+    <div class="m" id="m-custom"></div>
+    <p class="plus" id="plusT">더 적고 싶으면 눌러서 추가하세요</p>
+    <div class="chips" id="chips"></div>
+    <button class="btn" id="save">앨범에 넣기</button>
+  </form>
+</section>
+
+<style>
+.made{font-size:16px;margin:22px 0 8px 4px}
+.sum{display:flex;align-items:center;gap:16px}
+.sum>button{position:relative;width:104px;height:104px;flex:none;border-radius:16px;overflow:hidden;background:var(--pale)}
+.sum>button img{display:block;width:100%;height:100%;object-fit:cover}
+.sum>button svg{position:absolute;right:5px;bottom:5px;width:28px;height:28px;padding:6px;border-radius:50%;background:rgb(255 255 255/.88)}
+.sum>div{flex:1}.sum p{margin:3px 0 0}
+#vL{display:inline-flex;align-items:center;gap:6px;min-height:36px;margin-top:6px;padding:2px 12px;border-radius:18px;background:var(--peach);font-size:14px;font-weight:600;text-align:left}
+#vL svg{width:15px;height:15px;flex:none}
+#zoom{position:fixed;inset:0;z-index:5;background:#2B120A;display:grid;place-items:center}
+#zoom img{max-width:100vw;max-height:100vh;max-height:100dvh;object-fit:contain}
+#zoom button{position:absolute;top:12px;right:12px;background:rgb(255 255 255/.9)}
+.info{background:var(--card);border-radius:18px;padding:4px 16px;margin:18px 0 0}
+.info div{display:grid;grid-template-columns:80px minmax(0,1fr);gap:12px;padding:9px 0}
+.info div+div{border-top:1px solid var(--pale)}
+.info dt{font-size:14px;color:var(--sub);line-height:24px}.info dd{margin:0;white-space:pre-wrap}
+.tube{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;min-height:50px;border-radius:25px;background:var(--peach);color:var(--ink);font-weight:600;text-decoration:none}
+.tube svg{width:22px;height:22px}
+</style>
+<section id="view" hidden>
+  <div class="head"><button class="round back" aria-label="목록으로"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><span style="flex:1"></span><button class="round" id="vMenu" aria-label="수정·삭제 메뉴"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button></div>
+  <div class="sum">
+    <button id="vZ" aria-label="사진 크게 보기"><img id="vImg" alt=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+    <div><h2 id="vN"></h2><p class="dt" id="vD"></p><button id="vL"><span id="vLt"></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></button></div>
+  </div>
+  <dl class="info" id="vI" hidden></dl>
+  <div id="vY"></div>
+</section>
+
+
+<section id="yedit" hidden>
+  <div class="head"><button class="round back" aria-label="뒤로"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><h2 id="yT">어떤 실인가요?</h2></div>
+  <form id="yform" novalidate>
+    <label class="f" style="margin-top:0"><span>실 이름</span><input id="y-name" maxlength="80" autocomplete="off" placeholder="예: 솜사탕 코튼" aria-describedby="ynErr"></label>
+    <p class="err" id="ynErr" aria-live="polite"></p>
+    <div class="two2">
+      <label class="f"><span>기본 그람수</span><input id="y-g" maxlength="20" autocomplete="off" placeholder="예: 50g"></label>
+      <label class="f"><span>가격</span><input id="y-price" maxlength="20" autocomplete="off" placeholder="예: 3500원"></label>
+    </div>
+    <label class="f"><span>추천 바늘</span><input id="y-needle" maxlength="40" autocomplete="off" placeholder="예: 코바늘 5호"></label>
+    <label class="f"><span>메모</span><textarea id="y-memo" rows="3" maxlength="500" placeholder="예: 가지고 있는 색, 산 곳"></textarea></label>
+    <div class="m" id="m-ycustom"></div>
+    <div class="chips" id="ychips" style="margin-top:16px"><button type="button" id="yPlus">+ 원하는 이름으로 추가</button></div>
+    <button class="btn" id="ysave" style="margin-top:24px">실 보관함에 넣기</button>
+  </form>
+</section>
+
+<section id="yview" hidden>
+  <div class="head"><button class="round back" aria-label="실 보관함으로"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><h2 id="yvN"></h2><button class="round" id="yMenu" aria-label="수정·삭제 메뉴"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button></div>
+  <dl class="info" id="yvI" style="margin-top:4px"></dl>
+  <h3 class="made" id="yvT"></h3>
+  <ul class="list" id="yvL"></ul>
+</section>
+
+</main>
+
+<style>
+dialog{border:0;border-radius:22px;background:var(--card);color:var(--ink);padding:20px;width:min(340px,calc(100vw - 40px))}
+dialog::backdrop{background:rgb(74 27 12/.45)}
+dialog h2{font-size:18px;margin-bottom:6px}
+dialog p{margin:0 0 14px;font-size:15px;color:var(--sub)}
+dialog .btn+.btn{margin-top:8px}
+dialog .btn.quiet{background:none;color:var(--sub)}
+dialog .btn.bad{background:var(--err)}
+dialog input{width:100%;height:50px;border:1px solid var(--peach);border-radius:14px;padding:0 14px;font-size:16px;margin-bottom:12px}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:22px;padding:11px 20px;font-size:15px;width:max-content;max-width:calc(100vw - 40px);opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+#toast.on{opacity:1}
+</style>
+<div id="zoom" role="dialog" aria-label="큰 사진" hidden><img id="zImg" alt=""><button class="round" id="zX" aria-label="닫기"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<dialog id="dlg"><h2 id="dT"></h2><p id="dP"></p><div id="dB"></div></dialog>
+<input type="file" id="imp" hidden aria-label="백업 파일 고르기">
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const REMIND=10;
+
+/* ---------- 저장소: items(이름·날짜·작은 사진), photos(큰 사진) ---------- */
+let db=null;
+const openDb=()=>new Promise((ok,no)=>{const r=indexedDB.open('knit-album',2);r.onupgradeneeded=()=>{for(const n of['items','photos','yarns'])if(!r.result.objectStoreNames.contains(n))r.result.createObjectStore(n,{keyPath:'id'})};r.onsuccess=()=>{r.result.onversionchange=()=>r.result.close();$('warn').hidden=true;ok(r.result)};r.onerror=()=>no(r.error);r.onblocked=()=>{$('warn').firstElementChild.textContent='앱이 다른 창에도 열려 있어요. 다른 창을 닫아 주세요.';$('warn').hidden=false}});
+const tx=(mode,fn)=>new Promise((ok,no)=>{const t=db.transaction(['items','photos','yarns'],mode);let r;t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>no(t.error);r=fn(t.objectStore('items'),t.objectStore('photos'),t.objectStore('yarns'))});
+const pref={get(k){try{return localStorage.getItem('knit-'+k)}catch{return null}},set(k,v){try{localStorage.setItem('knit-'+k,v)}catch{}}};
+
+/* ---------- 뜨개 정보 ---------- */
+/* 칸 설명: f = 한 줄에 들어가는 입력칸들 (k 이름, cap 글자 수, u 단위) */
+const SPEC={
+ yarn:{t:'실 정보',cols:'minmax(0,1fr) 124px',f:[{k:'n',n:'실',cap:80,ph:'예: 코튼, 분홍'},{k:'a',n:'사용량',cap:20,ph:'사용량',us:['g','볼'],mode:'decimal'}]},
+ needle:{t:'바늘 호수',f:[{cap:40,ph:'예: 코바늘 5호'}]},
+ cast:{t:'시작코',f:[{cap:12,u:'코',mode:'numeric'}]},
+ rows:{t:'높이 단',f:[{cap:12,u:'단',mode:'numeric'}]},
+ size:{t:'크기',x:'크기',cols:'1fr 1fr',alt:{cols:'minmax(0,1fr) 88px 88px',tight:1,f:[{k:'t',n:'부분 이름',cap:20,ph:'예: 끈'},{k:'w',n:'가로',cap:40,ph:'가로',us:['cm'],mode:'decimal'},{k:'h',n:'세로',cap:40,ph:'세로',us:['cm'],mode:'decimal'}]},f:[{k:'w',n:'가로',cap:8,u:'cm',mode:'decimal',ph:'가로'},{k:'h',n:'세로',cap:8,u:'cm',mode:'decimal',ph:'세로'}]},
+ parts:{t:'부자재',x:'부자재',f:[{cap:80,ph:'예: 똑딱이 1개'}]},
+ tube:{t:'참고 유튜브',x:'참고 유튜브',f:[{k:'n',n:'정보',cap:100,ph:'정보 (예: 채널, 영상 제목)'},{k:'u',n:'링크',cap:500,mode:'url',ph:'링크 붙여 넣기'}]},
+ memo:{t:'메모',x:'메모',f:[{cap:500,area:1}]},
+ custom:{t:'내가 만든 항목',x:'원하는 이름으로 추가',cols:'104px minmax(0,1fr)',f:[{k:'t',n:'이름',cap:20,ph:'항목 이름'},{k:'v',n:'내용',cap:200,ph:'내용'}]}
+};
+SPEC.ycustom={...SPEC.custom};delete SPEC.ycustom.x;SPEC.ycustom.drop=1;
+const INFO=['yarn','needle','cast','rows','size','parts','tube','memo','custom'];
+const EXTRA=['size','parts','tube','memo'];
+const NOPIC='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><rect width="60" height="60" fill="#FAECE7"/><circle cx="30" cy="30" r="16" fill="#F0997B"/><path d="M17 24Q32 21 42 40M15 31Q29 28 34 45M23 16Q40 20 46 33" fill="none" stroke="#FAECE7" stroke-width="2" stroke-linecap="round"/></svg>');
+const tube=t=>{for(const m of String(t).match(/(https?:\/\/)?[\w.-]*(youtube\.com|youtu\.be)\/[^\s<>"']+/gi)||[]){try{const u=new URL(/^https?:/i.test(m)?m.replace(/^http:/i,'https:'):'https://'+m);if(/^((www|m|music)\.)?youtube\.com$|^youtu\.be$/.test(u.hostname))return u.href}catch{}}return''};
+const S=(v,c)=>typeof v==='string'?v.trim().slice(0,c):'';
+const A=v=>Array.isArray(v)?v.slice(0,30):v==null?[]:[v];
+const NUM=/^[\d.,/~\s×xX*+-]+$/;
+/* 숫자만 적으면 단위를 붙여 저장하고, 글로 적으면 적은 그대로 둔다 */
+const split=(v,us)=>{v=(v||'').trim();for(const u of us)if(v.toLowerCase().endsWith(u)&&NUM.test(v.slice(0,-u.length)))return[v.slice(0,-u.length).trim(),u];return[v,us[0]]};
+const bare=v=>v.replace(/\s*(코|단|cm)$/i,'');
+const cleanCustom=v=>A(v).map(x=>({t:S(x?.t,20),v:S(x?.v,200)})).filter(x=>x.v).map(x=>({t:x.t||'기타',v:x.v}));
+/* 예전 형식(그람수·손잡이·한 칸짜리)도 새 형식으로 바꿔 읽는다 */
+const clean=o=>{
+  if(!o||typeof o!=='object')return;
+  const yarn=A(o.yarn).map(x=>typeof x==='string'?{n:S(x,80),a:''}:{n:S(x?.n,80),a:S(x?.a,20)}).filter(x=>x.n||x.a);
+  const g=S(o.gram,12);if(g){const a=/^[\d.]+$/.test(g)?g+'g':g;yarn[0]?yarn[0].a||=a:yarn.push({n:'',a})}
+  const list=(v,c)=>A(v).map(x=>S(x,c)).filter(Boolean);
+  const size=A(o.size).map(x=>{
+    let w=bare(S(x?.w,40)),h=bare(S(x?.h,40));const t=S(x?.t,20);
+    if(x?.v!=null){const v=bare(S(x.v,45)),m=/^([\d.,]+)\s*[×xX*]\s*([\d.,]+)$/.exec(v);[w,h]=m?[m[1],m[2]]:[v,'']}
+    return t?{t,w,h}:{w,h}});if(o.w||o.h)size.push({w:bare(S(o.w,8)),h:bare(S(o.h,8))});
+  const tb=A(o.tube).map(x=>({n:S(x?.n,100),u:tube(S(x?.u,500))}));if(o.ytn||o.yt)tb.push({n:S(o.ytn,100),u:tube(S(o.yt,500))});
+  const custom=cleanCustom(o.custom),st=S(o.strap,40);if(st)custom.push({t:'손잡이',v:/^\d+$/.test(st)?st+'단':st});
+  const r={yarn,needle:list(o.needle,40),cast:list(o.cast,12).map(bare),rows:list(o.rows,12).map(bare),size:size.filter(x=>x.w||x.h),parts:list(o.parts,80),tube:tb.filter(x=>x.n||x.u),memo:list(o.memo,500),custom};
+  for(const k in r)if(!r[k].length)delete r[k];
+  return Object.keys(r).length?r:undefined;
+};
+const customRows=c=>{const m=new Map();for(const x of c||[])m.set(x.t,(m.has(x.t)?m.get(x.t)+'\n':'')+x.v);return[...m]};
+const lines=f=>{const j=(k,fn)=>f[k]&&f[k].map(fn).filter(Boolean).join('\n');return[
+  ['실 정보',j('yarn',x=>[x.n,x.a].filter(Boolean).join(' · '))],['바늘 호수',j('needle',x=>x)],['시작코',j('cast',x=>x+'코')],['높이 단',j('rows',x=>x+'단')],
+  ['크기',j('size',x=>{const a=[x.w,x.h].filter(Boolean),z=a.join(' × ')+(a.every(v=>NUM.test(v))?' cm':'');return x.t?x.t+' '+z:a.length>1||!NUM.test(a[0])?z:(x.w?'가로 ':'세로 ')+z})],['부자재',j('parts',x=>x)],...customRows(f.custom),['참고 유튜브',j('tube',x=>x.n)],['메모',j('memo',x=>x)]].filter(x=>x[1])};
+const table=(dl,L)=>{dl.hidden=!L.length;dl.replaceChildren(...L.map(([a,b])=>{const d=el('div');d.append(el('dt','',a),el('dd','',b));return d}))};
+
+const X='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const lns=k=>[...$('m-'+k).querySelectorAll('.ln')];
+const SWAP='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:3"><path d="M7 9l5-5 5 5M7 15l5 5 5-5"/></svg>';
+const addLine=(k,v,free)=>{
+  const sp=SPEC[k],box=$('m-'+k),n=lns(k).length+1,ln=el('div','ln'),fs=el('div','fs');box.hidden=false;
+  const way=sp.alt&&(free||v?.t)?sp.alt:sp;ln.way=way;
+  if(way.tight)fs.classList.add('tight');if(way.cols)fs.style.gridTemplateColumns=way.cols;
+  for(const f of way.f){
+    const i=el(f.area?'textarea':'input'),w=el('span',f.u||f.us?'u':'');if(f.area)i.rows=3;else i.autocomplete='off';
+    const val=(f.k?v?.[f.k]:v)||'',name=sp.t+(f.n?' '+f.n:'')+(n>1?' '+n:'');
+    i.value=val;i.maxLength=f.cap;i.placeholder=f.ph||'';if(f.mode)i.inputMode=f.mode;i.setAttribute('aria-label',name);
+    w.append(i);if(f.u)w.append(el('i','',f.u));
+    if(f.us){
+      const[num,u]=split(val,f.us);i.value=num;i.unit=u;
+      const t=el(f.us.length>1?'button':'i',f.us.length>1?'ub':'');
+      const look=()=>{t.hidden=!!i.value.trim()&&!NUM.test(i.value);if(f.us.length>1){t.replaceChildren(el('span','',i.unit));t.insertAdjacentHTML('beforeend',SWAP);t.setAttribute('aria-label',name+' 단위 '+i.unit+', 눌러서 바꾸기')}else t.textContent=i.unit};
+      if(f.us.length>1){t.type='button';w.classList.add('sw');t.onclick=()=>{i.unit=f.us[(f.us.indexOf(i.unit)+1)%f.us.length];look()}}
+      i.addEventListener('input',look);look();w.append(t);
+    }
+    fs.append(w);
+  }
+  ln.append(fs);
+  if(n>1||sp.x||sp.drop){const b=el('button');b.type='button';b.setAttribute('aria-label',sp.t+' 빼기');b.innerHTML=X;b.onclick=()=>{ln.remove();if(!lns(k).length)box.hidden=true;if(k==='yarn')stash();chips()};ln.append(b)}
+  const t=box.querySelector('.tips');t?t.before(ln):box.append(ln);
+  return ln.querySelector('input,textarea');
+};
+const setLines=(k,a)=>{lns(k).forEach(x=>x.remove());const sp=SPEC[k];if((sp.x||sp.drop)&&!a?.length)$('m-'+k).hidden=true;else(a?.length?a:['']).forEach(v=>addLine(k,v))};
+const getLines=k=>lns(k).map(l=>{const i=[...l.querySelectorAll('input,textarea')],f=l.way.f,val=x=>{const v=x.value.trim();return x.unit&&v&&NUM.test(v)?v+x.unit:x.value};return f[0].k?Object.fromEntries(f.map((x,n)=>[x.k,val(i[n])])):i[0].value});
+for(const k in SPEC){const h=el('div'),b=el('button','','+ 추가');h.append(el('span','',SPEC[k].t),b);b.type='button';b.setAttribute('aria-label',SPEC[k].t+' 칸 추가');b.onclick=()=>{addLine(k,'',true).focus();if(k==='yarn')stash()};$('m-'+k).append(h)}
+$('m-yarn').append(el('div','tips'));
+/* 전에 만들어 쓴 항목 이름은 단추로 다시 보여 준다 */
+const oldNames=()=>{const m=new Set();for(const i of[...items].sort(newer))for(const c of i.info?.custom||[])if(c.t!=='손잡이'&&c.t!=='기타')m.add(c.t);const on=new Set(getLines('custom').map(c=>c.t));return[...m].filter(t=>!on.has(t)).slice(0,6)};
+const chips=()=>{
+  const mk=(t,fn)=>{const b=el('button','','+ '+t);b.type='button';b.onclick=()=>{fn();chips()};return b};
+  $('chips').replaceChildren(...EXTRA.filter(k=>$('m-'+k).hidden).map(k=>mk(SPEC[k].x,()=>addLine(k).focus())),
+    ...oldNames().map(t=>mk(t,()=>{addLine('custom',{t});lns('custom').at(-1).querySelectorAll('input')[1].focus()})),mk(SPEC.custom.x,()=>addLine('custom').focus()));
+};
+const putInfo=o=>{for(const k of INFO)setLines(k,o?.[k]);chips();stash()};
+const readInfo=()=>Object.fromEntries(INFO.map(k=>[k,getLines(k)]));
+
+/* ---------- 실 보관함 ---------- */
+let yarns=[],curY=null,editY=null;
+const num=(v,u)=>/^[\d,.]+$/.test(v)?(u==='원'?Number(v.replace(/,/g,'')).toLocaleString('ko-KR'):v)+u:v;
+const cleanYarn=o=>{const y={id:o.id,name:S(o.name,80).replace(/\s+/g,' '),g:num(S(o.g,20),'g'),price:num(S(o.price,20),'원'),needle:S(o.needle,40),memo:S(o.memo,500),custom:cleanCustom(o.custom),at:+o.at||0};return y};
+const uses=(y,i)=>{const k=key(y.name);return k.length>1&&(i.info?.yarn||[]).some(x=>key(x.n).includes(k))};
+const byName=(a,b)=>a.name.localeCompare(b.name,'ko');
+/* 기록할 때: 저장해 둔 실을 골라 넣고, 추천 바늘을 흐린 글씨로 알려 준다 */
+let yLine=null;
+const stash=()=>{
+  const box=$('m-yarn').querySelector('.tips'),L=lns('yarn'),names=L.map(l=>l.querySelector('input'));
+  let t=yLine&&names.includes(yLine)?yLine:names.find(i=>!i.value.trim());
+  const q=t?key(t.value):'',on=new Set(names.map(i=>key(i.value)));
+  const c=t?[...yarns].sort(byName).filter(y=>!on.has(key(y.name))&&(!q||hit(y.name,q))).slice(0,6):[];
+  box.replaceChildren(...c.map(y=>{const b=el('button','',y.name);b.type='button';b.onclick=()=>{t.value=y.name;yLine=null;stash()};return b}));
+  const y=yarns.filter(y=>y.needle&&key(y.name).length>1&&names.some(i=>key(i.value).includes(key(y.name))))[0],n=lns('needle')[0]?.querySelector('input');
+  if(n)n.placeholder=y?'추천: '+y.needle:SPEC.needle.f[0].ph;
+};
+$('m-yarn').addEventListener('input',e=>{if(e.target===e.target.closest('.fs').querySelector('input')){yLine=e.target;stash()}});
+$('m-yarn').addEventListener('focusin',e=>{const f=e.target.closest('.fs');if(f){yLine=f.querySelector('input');stash()}});
+
+/* ---------- 상태 ---------- */
+let items=[];                 // {id,name,date,at,thumb, mem?:큰 사진(저장 불가일 때)}
+const opened=new Set();
+let cur=null,editing=null,photo=null,noPhoto=false,pvUrl=null,vUrl=null,busy=false;
+
+const key=s=>s.normalize('NFC').replace(/\s+/g,'').toLowerCase();
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const cho=s=>[...s].map(c=>{const n=c.charCodeAt(0)-44032;return n>=0&&n<11172?CHO[Math.floor(n/588)]:c}).join('');
+const hit=(name,q)=>{const k=key(name);return k.includes(q)||(/^[ㄱ-ㅎ]+$/.test(q)&&cho(k).includes(q))};
+/* 검색: 이름뿐 아니라 적어 둔 내용 전체에서 찾는다. 낱말을 여러 개 쓰면 모두 들어 있는 것만 */
+const vid=u=>{try{const x=new URL(u);return x.hostname==='youtu.be'?x.pathname.split('/')[1]:x.searchParams.get('v')||(/^\/(?:shorts|live|embed)\/([\w-]+)/.exec(x.pathname)||[])[1]||''}catch{return''}};
+const has=(h,w)=>{for(let i=h.indexOf(w);i>=0;i=h.indexOf(w,i+1))if(!/^\d/.test(w)||!i||!/\d/.test(h[i-1]))return true;return false};
+const memoHay=new WeakMap();
+const hayOf=(o,name,rows,urls)=>{let h=memoHay.get(o);if(!h){rows=rows.map(([a,b])=>({a,b,k:key(a)+key(b)+'|'+key(b)+(/[\d],\d/.test(b)?'|'+key(b).replace(/(\d),(?=\d)/g,'$1'):'')}));h={name:key(name),rows,urls:urls.map(u=>u.toLowerCase()),ids:urls.map(vid).filter(Boolean)};h.all=[h.name,...rows.map(x=>x.k),...h.urls].join('|');memoHay.set(o,h)}return h};
+const find=(h,name,raw)=>{
+  const q=key(raw),link=tube(raw);
+  if(link){const v=vid(link);return(v?h.ids.includes(v):h.urls.includes(link.toLowerCase()))?'참고 유튜브 링크':null}
+  if(hit(name,q))return'';
+  const ws=raw.trim().split(/\s+/).map(key).filter(Boolean),one=h.rows.find(x=>has(x.k,q));
+  if(!one&&!ws.every(w=>has(h.all,w)))return null;
+  const x=one||h.rows.find(x=>ws.some(w=>has(x.k,w)));
+  if(!x)return'참고 유튜브 링크';
+  const b=x.b.split('\n');return x.a+': '+(b.find(l=>has(key(l),q))||b.find(l=>ws.some(w=>has(key(l),w)))||b[0]);
+};
+const findItem=(i,raw)=>find(hayOf(i,i.name,[...(i.label?[['구분 이름',i.label]]:[]),...lines(i.info||{}),['완성한 날',long(i.date)+'\n'+short(i.date)]],(i.info?.tube||[]).map(t=>t.u).filter(Boolean)),i.name,raw);
+const findYarn=(y,raw)=>find(hayOf(y,y.name,[['기본 그람수',y.g],['가격',y.price],['추천 바늘',y.needle],...customRows(y.custom),['메모',y.memo]].filter(x=>x[1]),[]),y.name,raw);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const short=d=>d.slice(2).replaceAll('-','.');
+const long=d=>{const[y,m,a]=d.split('-');return +y+'년 '+ +m+'월 '+ +a+'일'};
+const newer=(a,b)=>a.date<b.date?1:a.date>b.date?-1:b.at-a.at;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+const groups=()=>{const m=new Map();for(const i of [...items].sort(newer)){const k=key(i.name);m.has(k)?m.get(k).push(i):m.set(k,[i])}return[...m].map(([k,v])=>({k,name:v[0].name,v}))};
+
+let tT;const toast=s=>{$('toast').textContent=s;$('toast').classList.add('on');clearTimeout(tT);tT=setTimeout(()=>$('toast').classList.remove('on'),2600)};
+const ask=(title,text,btns)=>{$('dT').textContent=title;$('dP').textContent=text;$('dP').hidden=!text;$('dB').replaceChildren(...btns.map(([label,cls,fn])=>{const b=el('button','btn '+cls,label);b.type='button';b.onclick=()=>{$('dlg').close();fn&&fn()};return b}));$('dlg').showModal()};
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+
+/* ---------- 화면 이동 (휴대폰 뒤로 단추도 동작) ---------- */
+let now='home',homeY=0;
+const paint=v=>{if(now==='home'&&v!=='home')homeY=scrollY;now=v;for(const s of['home','edit','view','yedit','yview'])$(s).hidden=s!==v;if(v==='home'){render();scrollTo(0,homeY)}else scrollTo(0,0)};
+const go=v=>{const from=now;paint(v);try{from==='home'?history.pushState({v},''):history.replaceState({v},'')}catch{}};
+const back=()=>{let done=false;const f=()=>{if(!done&&now!=='home')paint('home');done=true};addEventListener('popstate',()=>{done=true},{once:true});try{history.state&&history.state.v?history.back():f()}catch{f()}setTimeout(f,300)};
+addEventListener('popstate',e=>{
+  if($('dlg').open)$('dlg').close();
+  if(!$('zoom').hidden){$('zoom').hidden=true;$('vZ').focus({preventScroll:true});return}
+  if(now!=='home')return paint('home');
+  if(tab==='yarn'&&e.state?.v!=='yarn')setTab('work');
+});
+document.querySelectorAll('.back').forEach(b=>b.onclick=back);
+
+/* ---------- 목록 ---------- */
+const row=(i,mid,end)=>{const b=el('button','row'),im=el('img');b.type='button';im.src=i.thumb||NOPIC;im.alt='';im.loading='lazy';b.append(im,el('span','nm',mid),...end);return b};
+const chev=()=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','ic chev');s.setAttribute('aria-hidden','true');const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d','M6 9l6 6 6-6');s.append(p);return s};
+let tab='work';
+const setTab=t=>{if(tab===t)return;tab=t;$('q').value='';render();scrollTo(0,0)};
+/* 실 보관함에서 휴대폰 뒤로가기를 누르면 앱이 닫히지 않고 작품 목록으로 돌아온다 */
+$('tabY').onclick=()=>{if(tab==='yarn')return;setTab('yarn');try{history.pushState({v:'yarn'},'')}catch{}};
+$('tabW').onclick=()=>{if(tab==='work')return;try{if(history.state?.v==='yarn')history.back()}catch{}setTab('work')};
+const renderY=()=>{
+  const raw=$('q').value.trim(),q=key(raw),ys=[...yarns].sort(byName).filter(y=>!q||findYarn(y,raw)!=null),any=yarns.length>0;
+  $('empty').hidden=$('backNote').hidden=true;$('yEmpty').hidden=any;$('find').hidden=!any;$('list').hidden=!ys.length;$('qx').hidden=!raw;
+  $('none').hidden=!any||ys.length>0;$('none').textContent=ys.length?'':'“'+raw+'” 검색 결과가 없어요.';
+  $('list').replaceChildren(...ys.map(y=>{
+    const li=el('li'),b=el('button','row'),im=el('img'),t=el('span','two-l',y.name),why=q&&findYarn(y,raw),d=why&&!/^(기본|가격|추천)/.test(why)?why:[y.g,y.price,y.needle].filter(Boolean).join(' · '),n=items.filter(i=>uses(y,i)).length;
+    b.type='button';im.src=NOPIC;im.alt='';if(d)t.append(el('small','',d));b.append(im,t);if(n)b.append(el('span','dt','작품 '+n+'개'));b.onclick=()=>showY(y);li.append(b);return li}));
+};
+const render=()=>{
+  $('tabW').setAttribute('aria-pressed',tab==='work');$('tabY').setAttribute('aria-pressed',tab==='yarn');
+  $('addBtn').setAttribute('aria-label',tab==='yarn'?'새 실 추가':'새 작품 추가');
+  const pl=tab==='yarn'?'이름, 바늘, 메모로 검색':'이름, 실, 바늘, 메모로 검색';$('q').placeholder=pl;$('q').setAttribute('aria-label',pl);
+
+  if(tab==='yarn')return renderY();
+  $('yEmpty').hidden=true;
+  const raw=$('q').value.trim(),q=key(raw),all=groups(),gs=q?all.map(g=>{const f=g.v.map(i=>[i,findItem(i,raw)]).filter(x=>x[1]!=null);return{...g,m:f.map(x=>x[0]),why:f.length&&f[0][1]}}).filter(g=>g.m.length):all;
+  const any=items.length>0;
+  $('empty').hidden=any;$('find').hidden=!any;$('list').hidden=!gs.length;$('qx').hidden=!raw;
+  $('none').hidden=!any||gs.length>0;$('none').textContent=gs.length?'':'“'+raw+'” 검색 결과가 없어요.';
+  const real=items.length,left=real-(+pref.get('backed')||0);
+  $('backNote').hidden=!db||left<REMIND||real<(+pref.get('later')||0);
+  $('backTxt').textContent='백업 안 한 작품이 '+left+'개 있어요.';
+  $('list').replaceChildren(...gs.map(g=>{
+    const li=el('li'),v=g.m||g.v,n=v.length,part=!!g.why;li.dataset.k=g.k;
+    const title=b=>{if(part){const t=el('span','two-l',n===1&&g.v.length>1?g.name+' · '+(v[0].label||nth(v[0])):g.name);t.append(el('small','',g.why));b.querySelector('.nm').replaceWith(t)}return b};
+    if(n===1){const b=title(row(v[0],g.name,[el('span','dt',short(v[0].date))]));b.onclick=()=>show(v[0]);li.append(b);return li}
+    const b=title(row(v.find(x=>x.thumb)||v[0],g.name,[el('span','ct',n+'개'),chev()]));
+    const fill=()=>{const u=el('ul','sub');v.forEach(i=>{const l=el('li'),r=row(i,i.label||nth(i),[el('span','dt',short(i.date))]);r.onclick=()=>show(i);l.append(r);u.append(l)});return u};
+    const set=o=>{b.setAttribute('aria-expanded',o);const u=li.querySelector('.sub');if(o&&!u)li.append(fill());if(!o&&u)u.remove()};
+    if(part){li.append(b);set(true);b.onclick=()=>set(!li.querySelector('.sub'));return li}
+    li.append(b);set(opened.has(g.k));
+    b.onclick=()=>{const o=!opened.has(g.k);o?opened.add(g.k):opened.delete(g.k);set(o)};
+    return li;
+  }));
+};
+$('q').oninput=render;
+$('q').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+$('qx').onclick=()=>{$('q').value='';render();$('q').focus()};
+
+/* ---------- 큰 사진 ---------- */
+const getPhoto=async i=>!i.thumb?null:i.mem||(await tx('readonly',(a,p)=>p.get(i.id)))?.blob;
+const show=async i=>{
+  cur=i;const v=groups().find(g=>g.k===key(i.name)).v;
+  $('vN').textContent=i.name;$('vD').textContent=long(i.date);
+  $('vL').hidden=v.length<2;$('vLt').textContent=i.label||nth(i);$('vL').setAttribute('aria-label',$('vLt').textContent+' 이름 바꾸기');
+  $('vZ').hidden=!i.thumb;$('vImg').src=i.thumb||NOPIC;if(vUrl){URL.revokeObjectURL(vUrl);vUrl=null}
+  const f=i.info||{},U=(f.tube||[]).filter(x=>x.u);table($('vI'),lines(f));
+  $('vY').replaceChildren(...U.map((x,n)=>{const a=el('a','tube');a.href=x.u;a.target='_blank';a.rel='noopener noreferrer';a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>';a.append(el('span','',U.length>1?(x.n||'참고 유튜브 '+(n+1)):'참고 유튜브 보기'));return a}));
+  if(now!=='view')go('view');
+};
+const nth=i=>{const v=groups().find(g=>g.k===key(i.name)).v;return(v.length-v.indexOf(i))+'번째'};
+$('vZ').onclick=async()=>{
+  const i=cur;$('zImg').src=i.thumb;$('zImg').alt=i.name;$('zoom').hidden=false;$('zX').focus({preventScroll:true});
+  try{history.pushState({v:'zoom'},'')}catch{}
+  try{const b=await getPhoto(i);if(b&&cur===i){if(vUrl)URL.revokeObjectURL(vUrl);vUrl=URL.createObjectURL(b);$('zImg').src=vUrl}}catch{toast('큰 사진을 불러오지 못했어요.')}
+};
+$('zoom').onclick=()=>{const shut=()=>{$('zoom').hidden=true};try{history.state?.v==='zoom'?history.back():shut()}catch{shut()}setTimeout(shut,300)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('zoom').hidden)$('zoom').click()});
+$('vL').onclick=()=>{
+  const i=cur,d=nth(i),t=el('input');t.maxLength=20;t.value=i.label||'';t.placeholder=d;t.setAttribute('aria-label','구분 이름');
+  const keep=async()=>{const l=t.value.normalize('NFC').trim().replace(/\s+/g,' '),rec={...i};l&&l!==d?rec.label=l:delete rec.label;
+    try{if(db)await tx('readwrite',a=>a.put(rec));items=items.map(x=>x===i?rec:x);cur=rec;show(rec);toast(rec.label?'이름을 바꿨어요.':'“'+d+'”로 되돌렸어요.')}catch{toast('바꾸지 못했어요. 다시 해 주세요.')}};
+  ask('구분 이름 바꾸기','비워 두면 “'+d+'”로 보여요.',[['저장','',keep],['그만두기','quiet']]);$('dB').prepend(t);t.focus();
+  t.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('dlg').close();keep()}};
+};
+$('vMenu').onclick=()=>ask(cur.name,long(cur.date),[['수정','soft',()=>form(cur)],['삭제','soft',()=>ask('이 작품을 지울까요?','지우면 되돌릴 수 없어요.',[['지우기','bad',()=>remove(cur)],['그만두기','quiet']])],['닫기','quiet']]);
+const remove=async i=>{
+  try{if(db)await tx('readwrite',(a,p)=>{a.delete(i.id);p.delete(i.id)});items=items.filter(x=>x!==i);if(+pref.get('backed'))pref.set('backed',Math.max(0,Math.min(+pref.get('backed'),items.length)));toast('지웠어요.');back()}
+  catch{toast('지우지 못했어요. 다시 해 주세요.')}
+};
+
+/* ---------- 실 보기·적기 ---------- */
+const showY=y=>{
+  curY=y;$('yvN').textContent=y.name;
+  table($('yvI'),[['기본 그람수',y.g],['가격',y.price],['추천 바늘',y.needle],...customRows(y.custom),['메모',y.memo]].filter(x=>x[1]));
+  const w=items.filter(i=>uses(y,i)).sort(newer);$('yvT').textContent=w.length?'이 실로 만든 작품 '+w.length+'개':'';$('yvL').hidden=!w.length;
+  $('yvL').replaceChildren(...w.map(i=>{const li=el('li'),b=row(i,i.name+(i.label?' · '+i.label:''),[el('span','dt',short(i.date))]);b.onclick=()=>show(i);li.append(b);return li}));
+  if(now!=='yview')go('yview');
+};
+const formY=y=>{
+  editY=y||null;$('yT').textContent=y?'실 정보 고치기':'어떤 실인가요?';$('ysave').textContent=y?'고친 내용 저장':'실 보관함에 넣기';$('ynErr').textContent='';
+  for(const k of['name','g','price','needle','memo'])$('y-'+k).value=y?.[k]||'';setLines('ycustom',y?.custom);go('yedit');
+};
+$('yPlus').onclick=()=>addLine('ycustom').focus();
+$('y-name').oninput=()=>$('ynErr').textContent='';
+$('yform').onsubmit=async e=>{
+  e.preventDefault();if(busy)return;const old=editY,y=cleanYarn({id:old?.id||uid(),at:old?.at||Date.now(),custom:getLines('ycustom'),...Object.fromEntries(['name','g','price','needle','memo'].map(k=>[k,$('y-'+k).value]))});
+  const bad=!y.name?'실 이름을 적어 주세요.':yarns.some(x=>x!==old&&key(x.name)===key(y.name))?'같은 이름의 실이 이미 있어요.':'';
+  if(bad){$('ynErr').textContent=bad;$('y-name').focus();return}
+  busy=true;
+  try{if(db)await tx('readwrite',(a,p,s)=>s.put(y));yarns=yarns.filter(x=>x!==old);yarns.push(y);toast(old?'고쳤어요.':'실 보관함에 넣었어요.');back()}
+  catch{toast('저장하지 못했어요. 다시 해 주세요.')}
+  busy=false;
+};
+$('yMenu').onclick=()=>{const y=curY;ask(y.name,'',[['수정','soft',()=>formY(y)],['삭제','soft',()=>ask('이 실을 지울까요?','작품에 적어 둔 실 정보는 그대로 남아요.',[['지우기','bad',async()=>{try{if(db)await tx('readwrite',(a,p,s)=>s.delete(y.id));yarns=yarns.filter(x=>x!==y);toast('지웠어요.');back()}catch{toast('지우지 못했어요. 다시 해 주세요.')}}],['그만두기','quiet']])],['닫기','quiet']])};
+$('yFirst').onclick=()=>formY();
+
+/* ---------- 기록하기 ---------- */
+const setPhoto=u=>{$('pv').src=u||NOPIC;$('pvX').hidden=!u;$('pvT').textContent=u?'사진을 넣었어요':'사진은 없어도 돼요'};
+$('pvX').onclick=()=>{photo=null;noPhoto=true;setPhoto(null)};
+const form=i=>{
+  editing=i||null;photo=null;noPhoto=false;busy=false;$('save').removeAttribute('aria-busy');
+  $('editT').textContent=i?'작품 고치기':'무엇을 완성했나요?';$('save').textContent=i?'고친 내용 저장':'앨범에 넣기';
+  $('nameI').value=i?.name||'';$('dateI').value=i?.date||today();$('dateI').max=today();
+  $('pErr').textContent=$('nErr').textContent='';
+  $('yErr').textContent='';yLine=null;putInfo(i?.info);
+  setPhoto(i?.thumb);tips();go('edit');
+};
+const others=()=>items.filter(x=>x!==editing);
+const last=q=>others().sort(newer).find(x=>key(x.name)===q&&x.info);
+const tips=()=>{
+  const q=key($('nameI').value),m=new Map();for(const i of others().sort(newer)){const k=key(i.name);m.set(k,{name:m.get(k)?.name||i.name,n:(m.get(k)?.n||0)+1})}
+  const same=m.get(q);
+  $('hint').textContent=same?'전에 만든 “'+same.name+'” '+same.n+'개와 함께 묶여요.':'';
+  $('pull').hidden=!last(q);
+  const c=same?[]:[...m.values()].filter(g=>!q||hit(g.name,q)).slice(0,6);
+  $('tips').replaceChildren(...c.map(g=>{const b=el('button','',g.name);b.type='button';b.onclick=()=>{$('nameI').value=g.name;$('nErr').textContent='';tips()};return b}));
+};
+$('nameI').oninput=()=>{$('nErr').textContent='';tips()};
+
+$('pull').onclick=()=>{const x=last(key($('nameI').value));if(x){yLine=null;putInfo({...x.info,memo:getLines('memo').filter(v=>v.trim())});$('yErr').textContent='';toast('지난번 정보를 가져왔어요.')}};
+$('m-tube').addEventListener('input',()=>$('yErr').textContent='');
+const load=async f=>{try{return await createImageBitmap(f,{imageOrientation:'from-image'})}catch{const u=URL.createObjectURL(f);try{const im=new Image();im.src=u;await im.decode();return im}finally{setTimeout(()=>URL.revokeObjectURL(u),5000)}}};
+const shrink=async f=>{
+  const im=await load(f),w=im.width,h=im.height,s=Math.min(1,1600/Math.max(w,h));
+  const cv=(W,H,d)=>{const c=el('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.imageSmoothingQuality='high';d(x);return c};
+  const big=cv(Math.max(1,Math.round(w*s)),Math.max(1,Math.round(h*s)),x=>x.drawImage(im,0,0,x.canvas.width,x.canvas.height));
+  const m=Math.min(big.width,big.height),t=cv(240,240,x=>x.drawImage(big,(big.width-m)/2,(big.height-m)/2,m,m,0,0,240,240));
+  im.close&&im.close();
+  const blob=await new Promise(r=>big.toBlob(r,'image/jpeg',.86));if(!blob)throw 0;
+  return{blob,thumb:t.toDataURL('image/jpeg',.82)};
+};
+for(const id of['cam','gal'])$(id).onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  $('pErr').textContent='';$('pvT').textContent='불러오는 중…';
+  try{photo=await shrink(f);noPhoto=false;if(pvUrl)URL.revokeObjectURL(pvUrl);pvUrl=URL.createObjectURL(photo.blob);setPhoto(pvUrl)}
+  catch{$('pErr').textContent='이 사진은 열 수 없어요. 다른 사진을 골라 주세요.';setPhoto(photo?pvUrl:noPhoto?null:editing?.thumb)}
+};
+$('form').onsubmit=async e=>{
+  e.preventDefault();if(busy)return;
+  let name=$('nameI').value.normalize('NFC').trim().replace(/\s+/g,' ');const date=$('dateI').value||today();
+  if(!name){$('nErr').textContent='작품 이름을 적어 주세요.';$('nameI').focus();return}
+  const wrong=lns('tube').map(l=>l.querySelectorAll('input')[1]).find(i=>i.value.trim()&&!tube(i.value));
+  if(wrong){$('yErr').textContent='유튜브 주소가 아니에요. 유튜브의 공유에서 링크를 복사해 주세요.';wrong.focus();return}
+  const twin=others().sort(newer).find(x=>key(x.name)===key(name));if(twin)name=twin.name;
+  busy=true;$('save').setAttribute('aria-busy','true');
+  const old=editing,rec={id:old?.id||uid(),name,date,at:old?.at||Date.now(),thumb:photo?.thumb||(noPhoto?'':old?.thumb)||''},info=clean(readInfo());if(info)rec.info=info;if(old?.label)rec.label=old.label;
+  try{
+    if(!db){rec.mem=photo?.blob||(noPhoto?undefined:old?.mem);if(old?.sample)rec.sample=true}
+    else await tx('readwrite',(a,p)=>{a.put(rec);if(photo)p.put({id:rec.id,blob:photo.blob});else if(noPhoto)p.delete(rec.id)});
+    items=items.filter(x=>x!==old);items.push(rec);
+    opened.add(key(name));$('q').value='';photo=null;
+    if(db)navigator.storage?.persist?.().catch(()=>{});
+    toast(old?'고쳤어요.':'앨범에 넣었어요.');back();
+    setTimeout(()=>{const li=[...$('list').children].find(l=>l.dataset.k===key(name));li&&li.scrollIntoView({block:'center'})},360);
+  }catch(x){toast(x?.name==='QuotaExceededError'?'휴대폰 저장 공간이 부족해요.':'저장하지 못했어요. 다시 해 주세요.')}
+  busy=false;$('save').removeAttribute('aria-busy');
+};
+$('addBtn').onclick=()=>tab==='yarn'?formY():form();$('firstAdd').onclick=()=>form();
+
+/* ---------- 백업 ---------- */
+const toUrl=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)});
+const toBlob=u=>{const[h,d]=u.split(','),s=atob(d),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return new Blob([a],{type:h.slice(5).split(';')[0]})};
+const backup=async()=>{
+  const real=items,ry=yarns;if(!real.length&&!ry.length)return toast('아직 백업할 내용이 없어요.');
+  toast('백업 파일을 만드는 중이에요…');
+  try{
+    const parts=['{"app":"knit-album","v":2,"items":['];let first=true;
+    for(const i of real){const b=await getPhoto(i);parts.push((first?'':',')+JSON.stringify({id:i.id,name:i.name,date:i.date,at:i.at,info:i.info,label:i.label,thumb:i.thumb,photo:b?await toUrl(b):i.thumb}));first=false}
+    parts.push('],"yarns":'+JSON.stringify(ry)+'}');
+    const data=new Blob(parts,{type:'application/json'}),filename='뜨개앨범-백업-'+today()+'.json';
+    const file=new File([data],filename,{type:'application/json'});let shared=false;
+    if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});shared=true}catch(x){if(x.name==='AbortError')throw x}}
+    if(!shared){const a=el('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+    pref.set('backed',real.length);pref.set('later',0);render();toast('작품 '+real.length+'개, 실 '+ry.length+'개를 백업했어요.');
+  }catch{toast('백업 파일을 저장하지 않았어요.')}
+};
+const IMG=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
+$('imp').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;toast('백업을 불러오는 중이에요…');
+  let d;try{d=JSON.parse(await f.text());if(d.app!=='knit-album'||!Array.isArray(d.items))throw 0}catch{return toast('뜨개 앨범 백업 파일이 아니에요.')}
+  const have=new Set(items.map(i=>i.id));let n=0,m=0;const haveY=new Set(yarns.map(y=>y.id));
+  try{
+    for(const x of A(d.yarns).length?d.yarns:[]){
+      if(typeof x?.id!=='string'||haveY.has(x.id)||!S(x.name,80))continue;
+      const y=cleanYarn(x);if(db)await tx('readwrite',(a,p,s)=>s.put(y));yarns.push(y);haveY.add(y.id);m++;
+    }
+    for(const x of d.items){
+      if(typeof x?.id!=='string'||have.has(x.id)||typeof x.name!=='string'||!x.name.trim()||!/^\d{4}-\d\d-\d\d$/.test(x.date)||(x.thumb!==''&&(!IMG.test(x.thumb)||!IMG.test(x.photo))))continue;
+      const rec={id:x.id,name:x.name.trim().slice(0,40),date:x.date,at:+x.at||0,thumb:x.thumb},blob=x.thumb&&toBlob(x.photo),info=clean(x.info);if(info)rec.info=info;if(typeof x.label==='string'&&x.label.trim())rec.label=x.label.trim().slice(0,20);
+      if(db)await tx('readwrite',(a,p)=>{a.put(rec);if(blob)p.put({id:rec.id,blob})});else if(blob)rec.mem=blob;
+      items.push(rec);have.add(rec.id);n++;
+    }
+    pref.set('backed',(+pref.get('backed')||0)+n);
+    toast(n||m?'작품 '+n+'개, 실 '+m+'개를 불러왔어요.':'새로 불러올 내용이 없어요. 이미 다 있어요.');
+  }catch{toast(n+'개까지만 불러왔어요. 저장 공간을 확인해 주세요.')}
+  render();
+};
+$('menuBtn').onclick=()=>ask('백업','작품과 실 기록은 이 휴대폰 안에만 있어요. 가끔 파일로 저장해 두세요.',[['백업 파일 저장','',backup],['백업 불러오기','soft',()=>$('imp').click()],['닫기','quiet']]);
+$('backNow').onclick=backup;
+$('backLater').onclick=()=>{pref.set('later',items.length+REMIND);render()};
+
+/* ---------- 처음 여는 사람 안내 ---------- */
+{
+  const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),kakao=/KAKAOTALK/i.test(ua),inapp=kakao||/NAVER\(|Instagram|FBAN|FBAV|\bLine\//i.test(ua);
+  const alone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  const tip=(text,label,fn,keep)=>{$('tipT').textContent=text;$('tipGo').hidden=!label;if(label){$('tipGo').textContent=label;$('tipGo').onclick=fn}$('tipX').hidden=!!keep;$('tip').hidden=false};
+  $('tipX').onclick=()=>{$('tip').hidden=true;pref.set('tip','1')};
+  if(inapp){
+    /* 메신저 안에서 열면 기록이 그 앱 안에 따로 저장되므로 원래 인터넷 앱으로 보낸다 */
+    const url=location.href.split('#')[0];
+    tip(ios?'여기서 기록하지 마세요. 사파리에서 열어 주세요.':'여기서 기록하지 마세요. 크롬에서 열어 주세요.',kakao||!ios?(ios?'사파리로 열기':'크롬으로 열기'):'',()=>{location.href=kakao?'kakaotalk://web/openExternal?url='+encodeURIComponent(url):'intent://'+url.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end'},true);
+  }else if(ios&&!alone)tip('먼저 공유 단추에서 “홈 화면에 추가”를 한 뒤, 홈 화면의 앱에서 기록해 주세요.','',null,true);
+  else if(!alone)addEventListener('beforeinstallprompt',e=>{e.preventDefault();if(pref.get('tip'))return;tip('홈 화면에 두고 앱처럼 쓰세요.','추가',async()=>{$('tip').hidden=true;try{await e.prompt()}catch{}})});
+}
+if('serviceWorker'in navigator&&location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker?.register('sw.js').catch(()=>{});
+
+/* ---------- 시작 ---------- */
+const start=async()=>{
+  try{history.replaceState(null,'')}catch{}
+  try{db=await openDb();items=await tx('readonly',a=>a.getAll());for(const i of items)if(i.info)i.info=clean(i.info);yarns=await tx('readonly',(a,p,s)=>s.getAll())}catch{db=null;$('warn').hidden=false}
+  render();
+};
+start();
+}
+</script>
+</body>
+</html>
